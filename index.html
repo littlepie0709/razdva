@@ -213,7 +213,7 @@ summary{cursor:pointer;font-weight:700;min-height:52px;padding:12px 20px;list-st
 
 .ear{display:inline-grid;place-items:center;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:var(--blue2);color:var(--act);vertical-align:middle;margin:-4px 0 -4px 8px;flex:none}.ear svg,.ears svg{width:20px;height:18px;display:block}.bu>b:has(.ear){display:flex;align-items:center;justify-content:space-between}.bu .ear{background:#ffffff90}.bu:not(.me):not(.wr) .ear{background:var(--blue2)}
 .ears{display:flex;gap:10px;justify-content:center;margin:8px 0}.ears button{display:inline-flex;align-items:center;gap:8px;color:var(--act);background:var(--blue2);min-height:44px;padding:6px 18px;font-weight:800}
-.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.op .ear,.opts .op .ear{margin:0;width:46px;height:46px;padding:0;display:grid;border-radius:50%}.opts .op>button:only-child{grid-column:1/-1}.slowb[aria-pressed=true]{background:var(--act);color:#fff}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.op .ear,.opts .op .ear{margin:0;width:46px;height:46px;padding:0;display:grid;border-radius:50%}.opts .op>button:only-child{grid-column:1/-1}.head .slowb{min-height:44px;padding:4px 14px;flex:none;background:#fff;font-weight:800}.slowb[aria-pressed=true],.head .slowb[aria-pressed=true]{background:var(--act);color:#fff}
 
 .mapw{background:#cfe8b8}.msky{position:relative;background:#cde9f8;overflow:hidden;padding:22px 0 54px}.msky::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-46px;height:80px;border-radius:50%;background:#cfe8b8}.msky>img{position:absolute}.msky .w{position:relative;z-index:1;display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-top:0;padding-bottom:0}.msky h1{margin:0;font-size:38px}.msky p{display:flex;align-items:center;gap:7px;margin:0;font-size:20px}
 .mcs{display:flex;gap:8px}.mcs button{padding:4px 8px;background:#ffffffa8;border:3px solid transparent;min-height:0;border-radius:18px}.mcs button[aria-pressed=true]{background:#fff;border-color:var(--act)}.mcs i,.mcat i{display:block;background-size:200% 100%;background-repeat:no-repeat}.mcs i{height:44px;background-position:100% 0}.cD i,i.cD{aspect-ratio:207/200}.cZ i,i.cZ{aspect-ratio:258/200}.cM i,i.cM{aspect-ratio:244/200}
@@ -1936,7 +1936,7 @@ function mastery(){
   ${seen?`<h2>接下来 7 天的复习</h2><div class="days">${nd.map((n,d)=>`<div>${n}<u style="height:${n?8+n/mx*80:3}px"></u>${d?'日一二三四五六'[new Date(Date.now()+d*864e5).getDay()].replace(/^/,'周'):'今天'}</div>`).join('')}</div>${nd[0]?`<div style="margin-top:14px">${btn('review',`复习 ${Math.min(20,nd[0])} 项`,'go')}</div>`:''}`:''}
   <h2>每一课</h2>${LS.map(l=>{const p=prog(l);return `<details class="les"><summary><b>${l||'附录'} ${D.names[l]}</b>${bar(p.p)}<span>${Math.floor(p.p)}%</span></summary><div>${Object.keys(CAT).map(c=>{const a=ALL[c].filter(x=>x.L===l),n=a.filter(x=>mastered(x.k)).length;return a.length?`<span>${CAT[c]} ${n} / ${a.length}${bar(n/a.length*100)}</span>`:''}).join('')}<div class="row">${btn('study','学习','',`data-v="${l}"`)}${btn('lesson','练这一课','',`data-v="${l}"`)}</div></div></details>`}).join('')}
   <h2>错题本</h2>${w.length?`<div class="row">${btn('gowrong',`练错题（${Math.min(20,w.length)} 道）`,'go')}</div><ul class="miss">${w.slice(0,60).map(([t,x])=>`<li><span class="pill l">${UN(x.L)}</span>${CT[t]==='w'?`${esc(x.z)}<br><b>${esc(x.cz)}</b>`:t==='vt'?`${esc(x.inf)}（${x.t}）<br><b>${x.rows.map(a=>esc(a[0])).join(', ')}</b>`:t==='gr'?`${gap(x.s)}<br><b>${esc(x.a[0])}</b>`:t==='or'?`${esc(x.z)}<br><b>${esc(x.a[0])}</b>`:`对话：${esc(x.t)}`}</li>`).join('')}</ul>${w.length>60?`<p class="note">只显示前 60 道，一共 ${w.length} 道。</p>`:''}`:`<div class="empty">${pic('Z06','芝麻躲在纸箱里')}<p>${seen?'错题本空了，真棒！':'这里还没有内容，先去练一组吧。'}</p></div>`}
-  ${seen?`<h2>清空记录</h2><p class="note" style="margin-bottom:10px">记录只保存在这台设备的浏览器里。清空练习记录后，小猫和鱼干会保留。</p><div class="row">${sure?`${btn('wipe','确定清空，不能恢复')}${btn('nowipe','取消')}`:btn('askwipe','清空这台设备上的记录')}</div>`:''}<p style="margin-top:56px;text-align:center"><button type="button" class="tdoor" data-a="tab" data-v="t">老师用</button><br><small class="note">版本 2026-12-31 11:09</small></p></div>`;
+  ${seen?`<h2>清空记录</h2><p class="note" style="margin-bottom:10px">记录只保存在这台设备的浏览器里。清空练习记录后，小猫和鱼干会保留。</p><div class="row">${sure?`${btn('wipe','确定清空，不能恢复')}${btn('nowipe','取消')}`:btn('askwipe','清空这台设备上的记录')}</div>`:''}<p style="margin-top:56px;text-align:center"><button type="button" class="tdoor" data-a="tab" data-v="t">老师用</button><br><small class="note">版本 2026-12-31 12:24</small></p></div>`;
 }
 
 /* ---------- 小鱼干、任务、小猫 ---------- */
@@ -2067,19 +2067,26 @@ const ear=(t,c='')=>vkey(t,c)?`<button type="button" class="ear" data-a="hear" d
 const ears=t=>vkey(t)?`<div class="ears"><button type="button" data-a="hear" data-v="${esc(t)}" data-r="1">${EAR_}听</button><button type="button" data-a="hear" data-v="${esc(t)}" data-r=".68">${EAR_}慢一点</button></div>`:'';
 const slowB=()=>VM.size?`<button type="button" class="slowb" data-a="slow" aria-pressed="${!!Q.slow}">慢速</button>`:'';
 let vseq=0,unl=false;
-addEventListener('pointerdown',()=>{if(unl)return;unl=true;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';AU.play().catch(()=>{})},{once:true});
+for(const ev of['pointerup','click'])addEventListener(ev,()=>{if(unl||vseq)return;AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';AU.play().then(()=>{unl=true}).catch(()=>{})},true);
 /* 一句接一句地读；c 是哪只猫，声音高低不一样 */
-async function speak(list,rate){
+async function speak(list,rate,quiet){
   const me=++vseq;AU.pause();
   for(const [t,c] of list){
     const k=vkey(t,c);if(!k)continue;const [g,i]=VM.get(k);
-    try{await vload(g)}catch{if(me===vseq&&rate!==undefined)toast('没有找到发音文件。请把 hlas 文件夹和网页放在一起。');return}
+    try{await vload(g)}catch{if(me===vseq&&rate!==undefined&&!quiet)toast('没有找到发音文件。请把 hlas 文件夹和网页放在一起。');return}
     if(me!==vseq)return;const sl=rate??(Q.slow?.68:1);AU.src='data:audio/mpeg;base64,'+VP[g][i];AU.preservesPitch=AU.webkitPreservesPitch=true;AU.playbackRate=sl;
     try{await AU.play()}catch{return}
     await new Promise(r=>{AU.onended=AU.onpause=AU.onerror=r});if(me!==vseq)return;await new Promise(r=>setTimeout(r,260));
   }
 }
 const hush=()=>{vseq++;AU.pause()};
+/* 单词卡一出来就自动读一遍；关了声音就不读 */
+let akey='',at_=0;
+const autoOn=()=>Q.auto!==false&&Q.snd;
+function autoCard(){
+  const k=inDeck()?S.deck.i+'|'+S.deck.all[S.deck.i]:'';if(k===akey)return;const was=akey;akey=k;clearTimeout(at_);if(was)hush();
+  if(k&&autoOn())at_=setTimeout(()=>{if(akey===k)speak([[WK[S.deck.all[S.deck.i]].cz]],1,true)},380);
+}
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tt=0;
 function toast(t){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);clearTimeout(tt);tt=setTimeout(()=>e.remove(),2600)}
@@ -2506,7 +2513,7 @@ function deck(){
   if(!inDeck())return `<section class="res" style="background:var(--grn)"><div class="w">${pic(live(ng<0?'D05':'D02'),'豆花跳起来','pop')}<h1>${ng<0?`Hotovo! ${lname(l)}的单词卡都看完了`:`Super! “${esc(g0.n)}”看完了`}</h1><p>${ng<0?'这一课的练习和配对全部开放了。':`看完 ${gs.filter(gDone).length} / ${gs.length} 组。${SCN.some(s=>s.L===l)&&!Q.all&&gs.filter(gDone).length===halfN(l)?'情景对话开放了！':''}趁还记得，先玩一玩这一组。`}</p>
     <div class="row" style="justify-content:center;margin-top:16px">${btn('words',`练这 ${n} 个词`,'go',`data-v="${l}:${d.g}"`)}${ng<0?btn('words','练整课的词','',`data-v="${l}"`):btn('deck',`看下一组：${gs[ng].n}`,'','data-v="see"')}${btn('deckend','回到这一课')}</div></div></section>`;
   const x=WK[d.all[d.i]],g=gen(x);
-  return `<div class="quiz dk"><div class="w"><div class="head">${btn('deckend','×','x','aria-label="退出，看到哪里会记住"')}${bar(d.i/n*100)}<b>${d.i+1} / ${n}</b></div>
+  return `<div class="quiz dk"><div class="w"><div class="head">${btn('deckend','×','x','aria-label="退出，看到哪里会记住"')}${bar(d.i/n*100)}<b>${d.i+1} / ${n}</b>${VM.size?`<button type="button" class="slowb" data-a="auto" aria-pressed="${autoOn()}">自动读</button>`:''}</div>
   <div class="play"><div class="flip k${Math.min(3,n-d.i)} on g-${g?g[1]:'x'}" id="fl" tabindex="0" role="group" aria-label="单词卡"><div>${x.c===x.pos?'':`<span class="pill l">${esc(x.c)}</span>`}<span class="pill">${esc(x.pos)}</span></div>${back(x)}</div>
   <div class="who"><div class="say"><b lang="cs">Podívej!</b><span>看一看，读一读。</span></div>${pic(live('D06'),'小猫陪你学')}</div>
   <p class="note tip">左右滑动换卡片</p></div></div>
@@ -2706,7 +2713,7 @@ $('nav').innerHTML=S.tab==='h'?`${pic('H01')}<b>捷克语掌握检测</b>`:`<but
   last=null;pop=false;keep();view();
   const u=(q||dk)&&document.querySelector('.quiz .head .bar u');
   if(u){const to=parseFloat(u.style.width);if(barAt<to&&barAt>=0&&!calm()){u.animate([{width:barAt+'%'},{width:to+'%'}],{duration:450,easing:'ease-out'})}barAt=to}else barAt=-1;
-  if(X&&S.tab==='d'&&!X.end){const r=turn();[cap(r.x[0][0]),r.a[0][0]].forEach(t=>vpre(fil(t)));vpre(fil(r.q[0]),scn().c)}if(dk&&inDeck())vpre(WK[dk.all[dk.i]].cz);
+  if(X&&S.tab==='d'&&!X.end){const r=turn();[cap(r.x[0][0]),r.a[0][0]].forEach(t=>vpre(fil(t)));vpre(fil(r.q[0]),scn().c)}if(dk&&inDeck()){vpre(WK[dk.all[dk.i]].cz);const nx=dk.all[dk.i+1];if(nx)vpre(WK[nx].cz)}autoCard();
   if(focus){scrollTo(0,0);if(q)($('nx')||$('a0'))?.focus({preventScroll:true})}
 }
 const keep=()=>save('crd-state',S);
@@ -2733,6 +2740,7 @@ const ACT={
   tab(v){if(v==='h')return ACT.home();untry();QC=false;P=null;X=null;meF=null;S.tab=v;S.map=v==='l';S.view=v==='p'&&S.ses&&S.ses.i>=S.ses.qs.length?(S.ses=null,'home'):'home';S.deck=null;sure=open=false;render(1)},
   snd(){Q.snd=!Q.snd;saveQ();if(!Q.snd)hush();SND.ok(1);render()},
   hear(v,e){const c=e?.dataset.c;speak([[v,c]],e?.dataset.r?+e.dataset.r:Q.slow?.68:1);e?.animate(calm()?[]:[{transform:'none'},{transform:'scale(1.18)'},{transform:'none'}],260)},
+  auto(v,e){const on=!autoOn();Q.auto=on;if(on)Q.snd=true;saveQ();e?.setAttribute('aria-pressed',on);clearTimeout(at_);if(on)speak([[WK[S.deck.all[S.deck.i]].cz]],1);else hush()},
   slow(v,e){Q.slow=!Q.slow;saveQ();e?.setAttribute('aria-pressed',Q.slow);},
   feed(v){const c=v[0],n=+v.slice(1),s=Q.cat[c];if(Q.fish<n)return;const a=lvl(s.x);Q.fish-=n;s.x+=n;const b=lvl(s.x);if(b>a){s.p=s.l=b}saveQ();pop=c;const y=document.activeElement?.closest('.ct');render();
     const e=document.querySelector(`[data-a=pet][data-v=${c}]`);fly($('bowl').getBoundingClientRect().bottom>0?$('bowl'):document.querySelector(`[data-v=${v}]`),e,n);
@@ -2945,7 +2953,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&QC)ACT.undress()});
 addEventListener('click',e=>{
   if(slid){slid=false;if(e.target.closest('#fl'))return}
   const b=e.target.closest('[data-a]');
-  if(b&&!b.disabled)return ACT[b.dataset.a](b.dataset.v,...(/^(hear|slow)$/.test(b.dataset.a)?[b]:[]));
+  if(b&&!b.disabled)return ACT[b.dataset.a](b.dataset.v,...(/^(hear|slow|auto)$/.test(b.dataset.a)?[b]:[]));
   if(open&&!e.target.closest('.dd')){open=false;render()}
 });
 addEventListener('pointerdown',e=>{if(e.target.closest('.keys'))e.preventDefault()});
